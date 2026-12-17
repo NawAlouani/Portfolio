@@ -151,7 +151,7 @@ footer{position:sticky;bottom:0;z-index:10;pointer-events:none;padding:16px clam
 <script>
 {
 const P=[
- ["Actual Group","Product design","#4b3fa8","#cfcbe8",0,"Managing a live pool of temporary workers"],
+ ["Actual Group","B2B SaaS · Recruitment &amp; temporary staffing · Lead design &amp; product","#4b3fa8","#cfcbe8",0,"Managing a live pool of temporary workers","Actual Group: managing a live pool of temporary workers"],
  ["Rakuten France","Product design","#bf0000","#f6d9d9",0,"Turning the marketplace into a conversion engine"],
  ["Design System","Design system","#0d2a4a","#cfe0f0",0,"Building a library to simplify design"]
 ];
@@ -163,10 +163,10 @@ const shape=(c1,i)=>[
  `conic-gradient(from 45deg at 60% 50%,${c1} 0 25%,transparent 25% 50%,${c1} 50% 75%,transparent 75%)`,
  `radial-gradient(ellipse at 50% 120%,${c1} 0 55%,transparent 56%)`
 ][i%5];
-document.getElementById('grid').innerHTML=P.map(([t,c,a,b,s],i)=>
+document.getElementById('grid').innerHTML=P.map(([t,c,a,b,s,d,h],i)=>
  `<a class="p${s?' soon':''}" href="#projet-${i+1}" style="--c1:${thumbs[i+1]?`url(${thumbs[i+1]}) center/cover`:shape(a,i)};--c2:${b}">
    <div class="vis"><i></i>${thumbs[i+1]?'':"<em>Visuel d'exemple</em>"}</div>
-   <div class="cap">${t}<span>${c}</span></div></a>`).join('');
+   <div class="cap">${h||t}<span>${c}</span></div></a>`).join('');
 const E=[
  ["Collection Pattern n°1 - Blue","","#1f4fbf","#dfe7f7"],
  ["Collection Pattern n°2 - Green","","#2f7a3d","#e2efe2"],
