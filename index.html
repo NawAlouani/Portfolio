@@ -24,9 +24,14 @@ header .name{text-transform:uppercase}
 .links .ig{margin-top:clamp(20px,3.2vw,42px);margin-bottom:clamp(14px,2.2vw,28px)}
 .note{margin:0 clamp(16px,2.9vw,37px) 10px;font-size:13px;color:var(--mute)}
 main{padding:0 8px 40px}
-#v-accueil{padding-top:clamp(48px,14vw,190px)}
+#v-accueil,#v-broderie{padding-top:clamp(48px,14vw,190px)}
+.role .sw{display:inline-block;transition:transform .4s}
+.role:hover .sw{transform:rotate(180deg)}
+main>section:not([hidden]){animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){main>section{animation:none!important}}
 .about{margin-top:clamp(16px,2vw,28px)}
-.emb{margin-top:-24px}
+.emb{margin-top:0}
 .emb .vis{aspect-ratio:1}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .p{display:block}
@@ -81,10 +86,10 @@ footer{position:sticky;bottom:0;z-index:10;pointer-events:none;padding:16px clam
 <body>
 <header>
   <a class="name" href="#accueil">Nawelle Alouani</a>
-  <span class="role">Product Designer | High-end product interfaces in complex environments</span>
+  <a class="role" id="role" href="#broderie" title="Switch side"><span id="roleTxt">Product Designer | High-end product interfaces in complex environments</span> <span class="sw">⇄</span></a>
   <nav class="links">
     <a href="#a-propos">ABOUT</a>
-    <a class="ig" href="#broderie">Embroidery work ↗</a>
+    <a class="ig" id="other" href="#broderie">Embroidery work ↗</a>
     <a href="https://www.linkedin.com/in/nawelle-alouani/" target="_blank" rel="noopener">Linkedin ↗</a>
     <a href="mailto:naw.alouani@gmail.com">Email ↗</a>
   </nav>
@@ -108,13 +113,6 @@ footer{position:sticky;bottom:0;z-index:10;pointer-events:none;padding:16px clam
   </section>
 
   <section id="v-broderie" hidden>
-    <div class="about">
-      <h1>EMBROIDERY WORK.</h1>
-      <div class="txt">
-        <p>Broderie d'art · Pièces uniques et commandes</p>
-        <p>Texte d'exemple. Quelques phrases sur ta pratique de la broderie : les techniques et matières que tu utilises, ce qui t'inspire, et comment cette pratique dialogue avec ton travail de création.</p>
-      </div>
-    </div>
     <div class="grid emb" id="emb"></div>
   </section>
 
@@ -202,6 +200,11 @@ const views=['accueil','a-propos','broderie','contact','projet'];
 const show=()=>{const h=location.hash.slice(1),m=h.match(/^projet-(\d+)$/);let v=views.includes(h)?h:'accueil';
  if(m&&+m[1]>=1&&+m[1]<=P.length){v='projet';pg(+m[1])}
  document.body.dataset.view=v;
+ const emb=v==='broderie',$=id=>document.getElementById(id);
+ $('roleTxt').textContent=emb?'Embroidery Artist | Haute couture & art embroidery':'Product Designer | High-end product interfaces in complex environments';
+ $('role').href=emb?'#accueil':'#broderie';
+ $('other').href=emb?'#accueil':'#broderie';$('other').textContent=emb?'Product design ↗':'Embroidery work ↗';
+ document.title=emb?'Nawelle Alouani — Embroidery Artist':'Nawelle Alouani — Portfolio';
  views.forEach(n=>document.getElementById('v-'+n).hidden=n!==v);scrollTo(0,0)};
 addEventListener('hashchange',show);show();
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').hidden=false});
