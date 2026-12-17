@@ -88,9 +88,16 @@ footer{position:sticky;bottom:0;z-index:10;pointer-events:none;padding:16px clam
 @media(hover:hover) and (pointer:fine){
 html.cc,html.cc *{cursor:none!important}
 .cur{position:fixed;left:0;top:0;z-index:100;width:16px;height:16px;color:var(--ink);pointer-events:none;opacity:0;transition:opacity .2s,color .6s ease}
-.cur svg{display:block;width:100%;height:100%;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.cur svg{display:block;width:100%;height:100%;overflow:visible}
 .cur.on{opacity:1}
-.cur.big svg{transform:rotate(45deg) scale(1.25)}
+.cur .s1{transform-origin:12px 12px;transition:transform .3s ease}
+.cur .s2,.cur .s3{transform:scale(0);transition:transform .25s ease}
+.cur .s2{transform-origin:22px 1px}.cur .s3{transform-origin:2px 23px}
+.cur.big .s1{transform:scale(.8)}
+.cur.big .s2{transform:scale(1);animation:tw 1.2s ease-in-out infinite .25s}
+.cur.big .s3{transform:scale(1);animation:tw 1.2s ease-in-out infinite .85s}
+@keyframes tw{50%{transform:scale(.45)}}
+@media(prefers-reduced-motion:reduce){.cur.big .s2,.cur.big .s3{animation:none}}
 }
 .cur{display:none}
 @media(hover:hover) and (pointer:fine){.cur{display:block}}
@@ -238,7 +245,7 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();do
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-<div class="cur" id="cur" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.5 4.6 2.4 7.5 8 10-5.6 2.5-7.5 5.4-8 10-.5-4.6-2.4-7.5-8-10 5.6-2.5 7.5-5.4 8-10z"/></svg></div>
+<div class="cur" id="cur" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s1" fill="currentColor" d="M12 2c0.50 4.60 2.40 7.50 8.00 10-5.60 2.50-7.50 5.40-8.00 10-0.50-4.60-2.40-7.50-8.00-10 5.60-2.50 7.50-5.40 8.00-10z"/><path class="s2" fill="currentColor" d="M22 -3.5c0.23 2.07 1.08 3.38 3.60 4.5-2.52 1.12-3.38 2.43-3.60 4.5-0.23-2.07-1.08-3.38-3.60-4.5 2.52-1.12 3.38-2.43 3.60-4.5z"/><path class="s3" fill="currentColor" d="M2 19.5c0.18 1.61 0.84 2.62 2.80 3.5-1.96 0.88-2.62 1.89-2.80 3.5-0.18-1.61-0.84-2.62-2.80-3.5 1.96-0.88 2.62-1.89 2.80-3.5z"/></svg></div>
 <script>
 (function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
 var c=document.getElementById('cur');document.documentElement.classList.add('cc');
