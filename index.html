@@ -88,7 +88,7 @@ footer{position:sticky;bottom:0;z-index:10;pointer-events:none;padding:16px clam
   <a class="name" href="#accueil">Nawelle Alouani</a>
   <a class="role" id="role" href="#broderie" title="Switch side"><span id="roleTxt">Product Designer | High-end product interfaces in complex environments</span> <span class="sw">⇄</span></a>
   <nav class="links">
-    <a href="#a-propos">ABOUT</a>
+    <a id="about" href="#a-propos">ABOUT</a>
     <a class="ig" id="other" href="#broderie">Embroidery work ↗</a>
     <a href="https://www.linkedin.com/in/nawelle-alouani/" target="_blank" rel="noopener">Linkedin ↗</a>
     <a href="mailto:naw.alouani@gmail.com">Email ↗</a>
@@ -100,14 +100,26 @@ footer{position:sticky;bottom:0;z-index:10;pointer-events:none;padding:16px clam
 
   <section id="v-a-propos" hidden>
     <div class="about">
-      <h1>BONJOUR.</h1>
+      <h1>HELLO.</h1>
       <div class="txt">
-        <p>Métier à préciser · Basée à ville à préciser · Actuellement chez <a href="#a-propos">structure ↗</a></p>
-        <p>Texte d'exemple. Ici, deux ou trois phrases sur ta façon de travailler : ce qui guide tes choix, les domaines où tu interviens et ce que tu apportes à un projet.</p>
-        <p>Texte d'exemple. Les contextes où tu aimes travailler et quelques structures ou clients avec qui tu as collaboré.</p>
-        <p>Texte d'exemple. Une pratique personnelle ou un centre d'intérêt qui nourrit ton travail.</p>
-        <p>Une phrase de conclusion,<br>et une invitation à te contacter.</p>
-        <p class="ln"><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.linkedin.com/in/nawelle-alouani/" target="_blank" rel="noopener">Linkedin ↗</a><a href="mailto:naw.alouani@gmail.com">Email ↗</a></p>
+        <p>Product Designer · 7+ years of experience · Based in Le Mans, France · Currently at Actual Group</p>
+        <p>I build high-end product interfaces in complex environments, from large-scale e-commerce at Rakuten France to B2B SaaS tools for recruiters at Actual Group.</p>
+        <p>I lead projects end to end: research with users, product thinking, interface design and handoff to developers. I've also built and maintained design systems, convinced that a good system makes good design the default, not a constraint.</p>
+        <p>Most of my project data is confidential,<br>I'd be happy to walk you through it during a meeting.</p>
+        <p class="ln"><a href="https://www.linkedin.com/in/nawelle-alouani/" target="_blank" rel="noopener">Linkedin ↗</a><a href="mailto:naw.alouani@gmail.com">Email ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-a-propos-broderie" hidden>
+    <div class="about">
+      <h1>HELLO.</h1>
+      <div class="txt">
+        <p>Embroidery Artist · Haute couture &amp; art embroidery · Based in Le Mans, France</p>
+        <p>Alongside product design, I practice art embroidery: sequins, beads, Japanese embroidery, haute couture techniques and goldwork.</p>
+        <p>My pieces are built like patterns, with the same taste for structure, rhythm and detail that guides my design work. Each one is unique and made by hand.</p>
+        <p>Unique pieces and commissions,<br>feel free to reach out!</p>
+        <p class="ln"><a href="https://www.linkedin.com/in/nawelle-alouani/" target="_blank" rel="noopener">Linkedin ↗</a><a href="mailto:naw.alouani@gmail.com">Email ↗</a></p>
       </div>
     </div>
   </section>
@@ -196,13 +208,14 @@ const pg=n=>{const i=n-1,[t,c,a,b,,d]=P[i],$=id=>document.getElementById(id);
  $('pl').innerHTML=`<a href="mailto:naw.alouani@gmail.com">Book a meeting ↗</a>`;
  $('prev').href='#projet-'+(i?i:P.length);$('next').href='#projet-'+(i+2>P.length?1:i+2);
  $('pv').innerHTML=X?X.sec.map(([h,v])=>h==='img'?`<img class="pimg" src="${v}" alt="${t}" loading="lazy">`:`<div class="sec"><h2>${h}</h2><div class="txt">${v}</div></div>`).join(''):`<div class="vis" style="--c1:${shape(a,i)};--c2:${b}"><i></i><em>Contenu du projet à ajouter (images, vidéos)</em></div>`};
-const views=['accueil','a-propos','broderie','contact','projet'];
+const views=['accueil','a-propos','a-propos-broderie','broderie','contact','projet'];
 const show=()=>{const h=location.hash.slice(1),m=h.match(/^projet-(\d+)$/);let v=views.includes(h)?h:'accueil';
  if(m&&+m[1]>=1&&+m[1]<=P.length){v='projet';pg(+m[1])}
  document.body.dataset.view=v;
- const emb=v==='broderie',$=id=>document.getElementById(id);
+ const emb=v==='broderie'||v==='a-propos-broderie',$=id=>document.getElementById(id);
  $('roleTxt').textContent=emb?'Embroidery Artist | Haute couture & art embroidery':'Product Designer | High-end product interfaces in complex environments';
- $('role').href=emb?'#accueil':'#broderie';
+ $('role').href=v==='a-propos'?'#a-propos-broderie':v==='a-propos-broderie'?'#a-propos':emb?'#accueil':'#broderie';
+ $('about').href=emb?'#a-propos-broderie':'#a-propos';
  $('other').href=emb?'#accueil':'#broderie';$('other').textContent=emb?'Product design ↗':'Embroidery work ↗';
  document.title=emb?'Nawelle Alouani — Embroidery Artist':'Nawelle Alouani — Portfolio';
  views.forEach(n=>document.getElementById('v-'+n).hidden=n!==v);scrollTo(0,0)};
