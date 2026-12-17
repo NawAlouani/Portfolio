@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#777}
+body[data-side=emb]{--bg:#EFE8DC;--ink:#2a211b;--mute:#857766}
+body{transition:background-color .6s ease,color .6s ease}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(15px,1.35vw,18px)/1.35 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1}
@@ -213,6 +215,7 @@ const show=()=>{const h=location.hash.slice(1),m=h.match(/^projet-(\d+)$/);let v
  if(m&&+m[1]>=1&&+m[1]<=P.length){v='projet';pg(+m[1])}
  document.body.dataset.view=v;
  const emb=v==='broderie'||v==='a-propos-broderie',$=id=>document.getElementById(id);
+ document.body.dataset.side=emb?'emb':'pd';
  $('roleTxt').textContent=emb?'Embroidery Artist | Haute couture & art embroidery':'Product Designer | High-end product interfaces in complex environments';
  $('role').href=v==='a-propos'?'#a-propos-broderie':v==='a-propos-broderie'?'#a-propos':emb?'#accueil':'#broderie';
  $('about').href=emb?'#a-propos-broderie':'#a-propos';
