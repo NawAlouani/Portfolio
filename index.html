@@ -106,7 +106,7 @@ html.cc,html.cc *{cursor:none!important}
 <body>
 <header>
   <a class="name" href="#accueil">Nawelle Alouani</a>
-  <a class="role" id="role" href="#broderie" title="Switch side"><span id="roleTxt">Product Designer | High-end product interfaces in complex environments</span> <span class="sw">⇄</span></a>
+  <a class="role" id="role" href="#broderie" title="Switch side"><span id="roleTxt">Product Designer</span> <span class="sw">⇄</span></a>
   <nav class="links">
     <a id="about" href="#a-propos">ABOUT</a>
     <a class="ig" id="other" href="#broderie">Embroidery work ↗</a>
@@ -234,7 +234,7 @@ const show=()=>{const h=location.hash.slice(1),m=h.match(/^projet-(\d+)$/);let v
  document.body.dataset.view=v;
  const emb=v==='broderie'||v==='a-propos-broderie',$=id=>document.getElementById(id);
  document.body.dataset.side=emb?'emb':'pd';
- $('roleTxt').textContent=emb?'Embroidery Artist | Haute couture & art embroidery':'Product Designer | High-end product interfaces in complex environments';
+ $('roleTxt').textContent=emb?'Embroidery Artist':'Product Designer';
  $('role').href=v==='a-propos'?'#a-propos-broderie':v==='a-propos-broderie'?'#a-propos':emb?'#accueil':'#broderie';
  $('about').href=emb?'#a-propos-broderie':'#a-propos';
  $('other').href=emb?'#accueil':'#broderie';$('other').textContent=emb?'Product design ↗':'Embroidery work ↗';
